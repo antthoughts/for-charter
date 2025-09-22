@@ -1,0 +1,47 @@
+/* Global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f9f9f9;
+}
+
+/* Table styles */
+.MuiTableContainer-root {
+  margin: 16px 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+.MuiTableHead-root th {
+  font-weight: 600 !important;
+  background-color: #b8d4f2 !important;
+}
+
+/* Form control styles */
+.MuiFormControl-root {
+  background-color: white;
+  border-radius: 4px;
+}
+
+/* Container spacing */
+.MuiContainer-root {
+  padding-top: 24px !important;
+  padding-bottom: 24px !important;
+}
+
+/* Alert styles */
+.MuiAlert-root {
+  margin: 16px 0;
+}
+
+/* Loading spinner center alignment */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}

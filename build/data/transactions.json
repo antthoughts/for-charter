@@ -1,0 +1,88 @@
+{
+  "transactions": [
+    {
+      "transactionId": "T1001",
+      "customerId": "C1",
+      "amount": 1200.50,
+      "date": "2025-01-15"
+    },
+    {
+      "transactionId": "T1002",
+      "customerId": "C2",
+      "amount": 75.00,
+      "date": "2025-01-20"
+    },
+    {
+      "transactionId": "T1003",
+      "customerId": "C1",
+      "amount": 1200.50,
+      "date": "2025-01-15"
+    },
+    {
+      "transactionId": "T1004",
+      "customerId": "C2",
+      "amount": 75.00,
+      "date": "2025-01-20"
+    },
+    {
+      "transactionId": "T1005",
+      "customerId": "C3",
+      "amount": 175.00,
+      "date": "2025-01-23"
+    },
+    {
+      "transactionId": "T1006",
+      "customerId": "C1",
+      "amount": 320.50,
+      "date": "2025-02-15"
+    },
+    {
+      "transactionId": "T1007",
+      "customerId": "C2",
+      "amount": 300.00,
+      "date": "2025-03-17"
+    },
+    {
+      "transactionId": "T1008",
+      "customerId": "C3",
+      "amount": 255.00,
+      "date": "2025-04-08"
+    },
+    {
+      "transactionId": "T1039",
+      "customerId": "C1",
+      "amount": 800.50,
+      "date": "2024-01-15"
+    },
+    {
+      "transactionId": "T1002",
+      "customerId": "C2",
+      "amount": 330.00,
+      "date": "2024-01-20"
+    },
+    {
+      "transactionId": "T1003",
+      "customerId": "C3",
+      "amount": 220.50,
+      "date": "2024-01-15"
+    },
+    {
+      "transactionId": "T1006",
+      "customerId": "C1",
+      "amount": 120.50,
+      "date": "2025-03-10"
+    },
+    {
+      "transactionId": "T1007",
+      "customerId": "C2",
+      "amount": 245.00,
+      "date": "2025-04-22"
+    },
+    {
+      "transactionId": "T1008",
+      "customerId": "C3",
+      "amount": 705.00,
+      "date": "2025-05-12"
+    }                     
+  ]
+}

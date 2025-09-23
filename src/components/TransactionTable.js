@@ -1,3 +1,4 @@
+// Table component to display transaction data with pagination
 import React, { useState, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { 
@@ -8,26 +9,32 @@ import {
   TableHead, 
   TableRow,
   Paper,
-  Button,
-  Box,
-  Typography
+  Box
 } from '@mui/material';
 import { calcRewardPoints } from '../utils/rewardCalculator';
 import { ITEMS_PER_PAGE } from '../constants';
+import Pagination from './Pagination';
 
 const TransactionTable = ({ transactions }) => {
+  // Pagination state management
   const [currentPage, setCurrentPage] = useState(1);
   
+  // Memoized calculations for pagination
   const totalPages = useMemo(() => 
     Math.ceil(transactions.length / ITEMS_PER_PAGE),
     [transactions.length, ITEMS_PER_PAGE]
   );
+  
+  // Calculate current page data indices
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  
+  // Memoized filtered transactions for current page
   const paginatedTransactions = useMemo(() => 
     transactions.slice(startIndex, startIndex + ITEMS_PER_PAGE),
     [transactions, startIndex, ITEMS_PER_PAGE]
   );
 
+  // Render table with transaction data
   return (
     <Box sx={{ width: '100%', mb: 4 }}>
       <TableContainer component={Paper}>
@@ -52,34 +59,17 @@ const TransactionTable = ({ transactions }) => {
           </TableBody>
         </Table>
       </TableContainer>
-      
-      {totalPages > 1 && (
-        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
-          <Button 
-            variant="contained"
-            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-            disabled={currentPage === 1}
-            sx={{ mr: 2 }}
-          >
-            Previous
-          </Button>
-          <Typography variant="body1">
-            Page {currentPage} of {totalPages}
-          </Typography>
-          <Button 
-            variant="contained"
-            onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-            disabled={currentPage === totalPages}
-            sx={{ ml: 2 }}
-          >
-            Next
-          </Button>
-        </Box>
-      )}
+
+      <Pagination 
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={setCurrentPage}
+      />
     </Box>
   );
 };
 
+// PropTypes validation for component props
 TransactionTable.propTypes = {
   transactions: PropTypes.arrayOf(
     PropTypes.shape({

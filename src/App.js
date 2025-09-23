@@ -1,3 +1,4 @@
+// Main App component for Customer Rewards Program
 import React, { useState, useEffect } from 'react';
 import { 
   Container, 
@@ -17,6 +18,8 @@ import logger from './utils/logger';
 
 const App = () => {
   const DEFAULT_YEAR = '2025';
+  
+  // State management for data and UI controls
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -24,6 +27,7 @@ const App = () => {
   const [selectedYear, setSelectedYear] = useState(DEFAULT_YEAR);
   const [selectedCustomer, setSelectedCustomer] = useState('');
 
+  // Fetch transaction data on component mount
   useEffect(() => {
     const fetchTransactions = async () => {
       try {
@@ -46,8 +50,10 @@ const App = () => {
     fetchTransactions();
   }, []);
 
+  // Extract unique customer IDs
   const customers = [...new Set(transactions.map(t => t.customerId))].sort();
 
+  // Filter transactions based on selected month, year and customer
   const filteredTransactions = transactions.filter(transaction => {
     const date = new Date(transaction.date);
     const month = (date.getMonth() + 1).toString().padStart(2, '0');
@@ -61,6 +67,7 @@ const App = () => {
     return matchesDate && matchesCustomer;
   });
 
+  // Loading state handler
   if (loading) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
@@ -69,6 +76,7 @@ const App = () => {
     );
   }
 
+  // Error state handler
   if (error) {
     return (
       <Container>
@@ -77,6 +85,7 @@ const App = () => {
     );
   }
 
+  // Main render with filters and transaction display
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
       <Typography variant="h4" component="h1" sx={{ mb: 4 }}>

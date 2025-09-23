@@ -1,11 +1,15 @@
+// Filter component for selecting month and year
 import React from 'react';
 import PropTypes from 'prop-types';
 import { FormControl, InputLabel, Select, MenuItem, Box } from '@mui/material';
 import { MONTHS, YEARS } from '../constants';
 
+// Component for month and year selection filters
 const MonthYearFilter = ({ month, year, onMonthChange, onYearChange }) => {
+  // Render month and year dropdown filters
   return (
     <Box sx={{ display: 'flex', gap: 2, mb: 3 }}>
+      {/* Month selection dropdown */}
       <FormControl sx={{ minWidth: 200 }}>
         <InputLabel>Month</InputLabel>
         <Select
@@ -20,6 +24,7 @@ const MonthYearFilter = ({ month, year, onMonthChange, onYearChange }) => {
         </Select>
       </FormControl>
 
+      {/* Year selection dropdown */}
       <FormControl sx={{ minWidth: 120 }}>
         <InputLabel>Year</InputLabel>
         <Select
@@ -36,6 +41,7 @@ const MonthYearFilter = ({ month, year, onMonthChange, onYearChange }) => {
   );
 };
 
+// PropTypes validation for filter props
 MonthYearFilter.propTypes = {
   month: PropTypes.string.isRequired,
   year: PropTypes.string.isRequired,

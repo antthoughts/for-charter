@@ -1,3 +1,4 @@
+// Component for displaying customer reward points summary by month
 import React, { useState, useEffect, useCallback } from 'react';
 import PropTypes from 'prop-types';
 import {
@@ -15,9 +16,11 @@ import { calcRewardPoints } from '../utils/rewardCalculator';
 import logger from '../utils/logger';
 
 const CustomerRewards = ({ transactions, selectedMonth, selectedYear }) => {
+  // State for storing monthly and total reward points
   const [monthlyRewards, setMonthlyRewards] = useState({});
   const [totalRewards, setTotalRewards] = useState(0);
 
+  // Calculate rewards grouped by month for selected period
   const calculateMonthlyRewards = useCallback(() => {
     logger.info('Calculating monthly rewards');
     const rewards = transactions.reduce((acc, transaction) => {
@@ -37,10 +40,12 @@ const CustomerRewards = ({ transactions, selectedMonth, selectedYear }) => {
     setTotalRewards(Object.values(rewards).reduce((sum, points) => sum + points, 0));
   }, [transactions, selectedMonth, selectedYear]);
 
+  // Recalculate rewards when filters or transactions change
   useEffect(() => {
     calculateMonthlyRewards();
   }, [calculateMonthlyRewards]);
 
+  // Render rewards summary table
   return (
     <Box sx={{ mb: 4 }}>
       <Typography variant="h5" sx={{ mb: 2 }}>Rewards Summary</Typography>
@@ -70,6 +75,7 @@ const CustomerRewards = ({ transactions, selectedMonth, selectedYear }) => {
   );
 };
 
+// PropTypes validation for component inputs
 CustomerRewards.propTypes = {
   transactions: PropTypes.arrayOf(
     PropTypes.shape({
